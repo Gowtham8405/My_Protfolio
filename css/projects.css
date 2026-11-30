@@ -1,0 +1,488 @@
+/* ==========================================================================
+   PREMIUM FEATURED PROJECTS SECTION STYLING (GLASSMORPHISM & GRIDS)
+   ========================================================================== */
+
+.projects_section {
+  position: relative;
+  padding: 130px 8%;
+  background-color: var(--bg-about, #ffffff);
+  /* Light tech layout grid repeating texture */
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  color: var(--text-light, #222);
+  overflow: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  z-index: 1;
+}
+
+body.dark .projects_section {
+  background-color: var(--bg-dark, #0e0e1a);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  color: var(--text-dark, #eaeaf0);
+}
+
+/* Background Soft Glows */
+.projects_blur_circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+.projects_blur_1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(99, 102, 241, 0.03) 70%);
+  top: 10%;
+  left: -120px;
+}
+
+.projects_blur_2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(37, 99, 235, 0.03) 70%);
+  bottom: 10%;
+  right: -100px;
+}
+
+body.dark .projects_blur_1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(37, 99, 235, 0.04) 70%);
+}
+
+body.dark .projects_blur_2 {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(99, 102, 241, 0.04) 70%);
+}
+
+/* Overriding grid values from style.css. Ensure block layout flows headers down */
+.projects_section .projects_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers header and filter bar */
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+.projects_section .projects_header {
+  text-align: center;
+  max-width: 700px;
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+.projects_section .projects_subtitle {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--primary, #081f62);
+  margin-bottom: 12px;
+  display: block;
+}
+
+body.dark .projects_section .projects_subtitle {
+  color: #3b82f6;
+}
+
+.projects_section .projects_main_title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--primary, #081f62) 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark .projects_section .projects_main_title {
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.projects_section .projects_desc {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: rgba(34, 34, 34, 0.7);
+}
+
+body.dark .projects_section .projects_desc {
+  color: rgba(234, 234, 240, 0.7);
+}
+
+/* ==========================================================================
+   FILTER CHIPS BAR (SMALL PILL OVERRIDES)
+   ========================================================================== */
+.projects_section .projects_filter_bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.projects_section .filter_chip {
+  width: auto; /* Overrides the global style.css button width: 100% clash! */
+  padding: 10px 20px;
+  border-radius: 999px; /* Rounded pill shape as requested */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: transparent; /* Inactive filter transparent background */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(34, 34, 34, 0.75); /* Inactive text */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  display: inline-block;
+  outline: none;
+}
+
+body.dark .projects_section .filter_chip {
+  background: transparent; /* Inactive filter transparent background */
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(234, 234, 240, 0.75);
+}
+
+.projects_section .filter_chip:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+body.dark .projects_section .filter_chip:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.projects_section .filter_chip.active {
+  background: #2563eb; /* Blue active background */
+  border-color: #2563eb;
+  color: #ffffff; /* White active text */
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+}
+
+body.dark .projects_section .filter_chip.active {
+  background: #3b82f6; /* Blue active background */
+  border-color: #3b82f6;
+  color: #ffffff; /* White active text */
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+}
+
+/* ==========================================================================
+   PROJECTS RESPONSIVE GRID
+   ========================================================================== */
+.projects_section .projects_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PROJECT CARD DESIGN (EQUAL CARD HEIGHT FLOW)
+   ========================================================================== */
+.projects_section .project_card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* Flow elements vertically */
+  height: 100%; /* Stretches card heights equally inside the grid */
+  text-align: left; /* Overwrite center text-alignment from style.css */
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+body.dark .projects_section .project_card {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Hover Lift & Glow */
+.projects_section .project_card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.06);
+}
+
+body.dark .projects_section .project_card:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* Border animation on hover using pseudo-element */
+.projects_section .project_card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1.2px;
+  background: linear-gradient(135deg, #2563eb 0%, #818cf8 50%, #6366f1 100%);
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.projects_section .project_card:hover::after {
+  opacity: 1;
+}
+
+/* Preview Image container with strict 16:9 aspect ratio */
+.projects_section .project_img_wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Lock aspect ratios equally across all project frames */
+  position: relative;
+  overflow: hidden;
+}
+
+.projects_section .project_img_wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.projects_section .project_card:hover .project_img_wrap img {
+  transform: scale(1.06);
+}
+
+/* Status Badge */
+.projects_section .project_status {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 3;
+}
+
+.projects_section .project_status.completed {
+  background: rgba(37, 99, 235, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.projects_section .project_status.live {
+  background: rgba(16, 185, 129, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Card details info */
+.projects_section .project_info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Stretch element to stretch equal heights and align button rows */
+}
+
+.projects_section .project_tech_badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.projects_section .tech_badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(34, 34, 34, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+body.dark .projects_section .tech_badge {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.04);
+  color: rgba(234, 234, 240, 0.65);
+}
+
+.projects_section .project_card_title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--primary, #081f62);
+  margin-bottom: 10px;
+}
+
+body.dark .projects_section .project_card_title {
+  color: #ffffff;
+}
+
+.projects_section .project_card_desc {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(34, 34, 34, 0.65);
+  margin-bottom: 24px;
+  flex-grow: 1; /* Ensures text area expands relative to neighbors, keeping buttons aligned */
+  
+  /* Restrict description to max 3 lines to prevent tall layout shifts */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.dark .projects_section .project_card_desc {
+  color: rgba(234, 234, 240, 0.65);
+}
+
+/* ==========================================================================
+   BUTTON LAYOUTS & ALIGNMENT
+   ========================================================================== */
+.projects_section .project_actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto; /* Force action buttons to align perfectly at the bottom card margin */
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 20px;
+}
+
+body.dark .projects_section .project_actions {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+.projects_section .project_btn {
+  flex: 1; /* Distribute buttons equally in side-by-side grids */
+  padding: 11px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  border: none;
+  cursor: pointer;
+}
+
+.projects_section .btn_demo {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.projects_section .btn_demo:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+body.dark .projects_section .btn_demo {
+  background: #3b82f6;
+  color: #0e0e1a;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+body.dark .projects_section .btn_demo:hover {
+  background: #60a5fa;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+.projects_section .btn_github {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--primary, #081f62);
+}
+
+.projects_section .btn_github:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+body.dark .projects_section .btn_github {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+body.dark .projects_section .btn_github:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .projects_section .projects_grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on Laptop */
+    gap: 25px;
+  }
+}
+
+@media (max-width: 991px) {
+  .projects_section {
+    padding: 100px 6%;
+  }
+  .projects_section .projects_grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on Tablet */
+  }
+}
+
+@media (max-width: 767px) {
+  .projects_section {
+    padding: 80px 6%;
+  }
+  .projects_section .projects_header {
+    margin-bottom: 40px;
+  }
+  .projects_section .projects_filter_bar {
+    gap: 8px;
+    margin-bottom: 35px;
+  }
+  .projects_section .filter_chip {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+  .projects_section .projects_grid {
+    grid-template-columns: 1fr; /* 1 column on Mobile */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .projects_section {
+    padding: 60px 4%;
+  }
+}

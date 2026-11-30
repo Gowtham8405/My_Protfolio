@@ -1,0 +1,167 @@
+/* ==========================================================================
+   PREMIUM FEATURED PROJECTS CONTROLLER (GSAP + SCROLLTRIGGER + CHIP FILTERS)
+   ========================================================================== */
+
+(function () {
+  document.addEventListener("DOMContentLoaded", () => {
+    initProjectsSection();
+  });
+
+  function initProjectsSection() {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Entrance timeline reveal on viewport scroll
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#projects",
+        start: "top 75%", // Triggers timeline when section top reaches 75% of viewport height
+        once: true // Runs entrance reveal exactly once
+      }
+    });
+
+    // Sequential fade & slide: subtitle -> main title -> description -> filter bar -> project cards
+    tl.fromTo(".projects_subtitle",
+      {
+        opacity: 0,
+        y: 20
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power3.out"
+      }
+    )
+    .fromTo(".projects_main_title",
+      {
+        opacity: 0,
+        y: 25
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: "power3.out"
+      },
+      "-=0.45"
+    )
+    .fromTo(".projects_desc",
+      {
+        opacity: 0,
+        y: 20
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power3.out"
+      },
+      "-=0.45"
+    )
+    .fromTo(".projects_filter_bar",
+      {
+        opacity: 0,
+        y: 15
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "power2.out"
+      },
+      "-=0.35"
+    )
+    .fromTo(".project_card",
+      {
+        opacity: 0,
+        y: 35
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.08, // Staggered cards entrance
+        ease: "power3.out"
+      },
+      "-=0.35"
+    );
+
+    // 2. High-performance, animated filter chips logic
+    const filterChips = document.querySelectorAll(".filter_chip");
+    const projectCards = document.querySelectorAll(".project_card");
+
+    filterChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const filterVal = chip.getAttribute("data-filter");
+
+        // Swap active chip states
+        filterChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+
+        // Animation transition
+        const cardsToHide = [];
+        const cardsToShow = [];
+
+        projectCards.forEach(card => {
+          const categories = card.getAttribute("data-categories").split(" ");
+          
+          if (filterVal === "all" || categories.includes(filterVal)) {
+            cardsToShow.push(card);
+          } else {
+            cardsToHide.push(card);
+          }
+        });
+
+        // Step 1: Fade out non-matching cards smoothly
+        if (cardsToHide.length > 0) {
+          gsap.to(cardsToHide, {
+            opacity: 0,
+            scale: 0.92,
+            y: 15,
+            duration: 0.35,
+            ease: "power2.in",
+            overwrite: "auto",
+            onComplete: () => {
+              cardsToHide.forEach(card => card.style.display = "none");
+              // Step 2: Fade in matching cards
+              revealMatchingCards(cardsToShow);
+            }
+          });
+        } else {
+          // If no cards need to hide, instantly reveal matching cards
+          revealMatchingCards(cardsToShow);
+        }
+      });
+    });
+
+    function revealMatchingCards(cardsToShow) {
+      cardsToShow.forEach(card => {
+        card.style.display = "flex";
+      });
+
+      gsap.fromTo(cardsToShow,
+        {
+          opacity: 0,
+          scale: 0.92,
+          y: 15
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.05,
+          ease: "power3.out",
+          overwrite: "auto",
+          onComplete: () => {
+            // Force refresh ScrollTrigger to update active positions after list collapses/extends
+            ScrollTrigger.refresh();
+          }
+        }
+      );
+    }
+  }
+})();
