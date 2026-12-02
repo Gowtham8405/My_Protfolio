@@ -9,85 +9,88 @@
 
   function initProjectsSection() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Register ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Entrance timeline reveal on viewport scroll
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#projects",
-        start: "top 75%", // Triggers timeline when section top reaches 75% of viewport height
-        once: true // Runs entrance reveal exactly once
-      }
-    });
+    if (!prefersReducedMotion) {
+      // 1. Entrance timeline reveal on viewport scroll
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#projects",
+          start: "top 75%", // Triggers timeline when section top reaches 75% of viewport height
+          once: true // Runs entrance reveal exactly once
+        }
+      });
 
-    // Sequential fade & slide: subtitle -> main title -> description -> filter bar -> project cards
-    tl.fromTo(".projects_subtitle",
-      {
-        opacity: 0,
-        y: 20
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out"
-      }
-    )
-    .fromTo(".projects_main_title",
-      {
-        opacity: 0,
-        y: 25
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out"
-      },
-      "-=0.45"
-    )
-    .fromTo(".projects_desc",
-      {
-        opacity: 0,
-        y: 20
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out"
-      },
-      "-=0.45"
-    )
-    .fromTo(".projects_filter_bar",
-      {
-        opacity: 0,
-        y: 15
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out"
-      },
-      "-=0.35"
-    )
-    .fromTo(".project_card",
-      {
-        opacity: 0,
-        y: 35
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.08, // Staggered cards entrance
-        ease: "power3.out"
-      },
-      "-=0.35"
-    );
+      // Sequential fade & slide: subtitle -> main title -> description -> filter bar -> project cards
+      tl.fromTo(".projects_subtitle",
+        {
+          opacity: 0,
+          y: 20
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power3.out"
+        }
+      )
+      .fromTo(".projects_main_title",
+        {
+          opacity: 0,
+          y: 25
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power3.out"
+        },
+        "-=0.45"
+      )
+      .fromTo(".projects_desc",
+        {
+          opacity: 0,
+          y: 20
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power3.out"
+        },
+        "-=0.45"
+      )
+      .fromTo(".projects_filter_bar",
+        {
+          opacity: 0,
+          y: 15
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: "power2.out"
+        },
+        "-=0.35"
+      )
+      .fromTo(".project_card",
+        {
+          opacity: 0,
+          y: 35
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.08, // Staggered cards entrance
+          ease: "power3.out"
+        },
+        "-=0.35"
+      );
+    }
 
     // 2. High-performance, animated filter chips logic
     const filterChips = document.querySelectorAll(".filter_chip");
@@ -117,6 +120,12 @@
 
         // Step 1: Fade out non-matching cards smoothly
         if (cardsToHide.length > 0) {
+          if (prefersReducedMotion) {
+            cardsToHide.forEach(card => card.style.display = "none");
+            revealMatchingCards(cardsToShow);
+            return;
+          }
+
           gsap.to(cardsToHide, {
             opacity: 0,
             scale: 0.92,
@@ -141,6 +150,8 @@
       cardsToShow.forEach(card => {
         card.style.display = "flex";
       });
+
+      if (prefersReducedMotion) return;
 
       gsap.fromTo(cardsToShow,
         {

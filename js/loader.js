@@ -15,9 +15,10 @@
       if (loader) loader.remove();
       // Initialize Lenis scroll immediately
       initLenis();
-      // Start ambient loops
-      if (typeof startInfiniteAnimations === "function") {
-        startInfiniteAnimations(window.innerWidth < 768);
+      if (typeof initHeroAnimation === "function") {
+        initHeroAnimation();
+      } else if (typeof startHeroRoleTyping === "function") {
+        startHeroRoleTyping();
       }
     });
     return;
@@ -266,6 +267,12 @@
     document.documentElement.classList.add("intro-skipped");
     sessionStorage.setItem("portfolio-intro-played", "true");
     initLenis();
+
+    if (typeof initHeroAnimation === "function") {
+      initHeroAnimation();
+    } else if (typeof startHeroRoleTyping === "function") {
+      startHeroRoleTyping();
+    }
   }
 
   function revealPortfolio() {

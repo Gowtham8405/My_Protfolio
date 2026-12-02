@@ -8,6 +8,7 @@
   });
 
   function initSkillsAnimations() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
     // Register ScrollTrigger plugin

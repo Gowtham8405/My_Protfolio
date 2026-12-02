@@ -857,6 +857,17 @@ button:hover {
     transform: none;
 }
 
+.section-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-reveal.section-revealed {
+    opacity: 1;
+    transform: none;
+}
+
 
 /* ========================= DARK MODE ========================= */
 
@@ -1037,4 +1048,21 @@ body.dark .scroll-reveal {
 body.dark .scroll-reveal.active {
     opacity: 1;
     transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-reveal,
+    .section-reveal.section-revealed,
+    .scroll-reveal,
+    .scroll-reveal.active,
+    body.dark .scroll-reveal,
+    body.dark .scroll-reveal.active,
+    .fadeUp,
+    .reverse.fadeUp,
+    .fadeUp.show,
+    .reverse.fadeUp.show {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

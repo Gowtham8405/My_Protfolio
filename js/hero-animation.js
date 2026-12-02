@@ -1,10 +1,10 @@
 function initHeroAnimation() {
+  startHeroRoleTyping();
+
   if (typeof gsap === "undefined") {
     console.warn("GSAP is not loaded. Skipping Hero reveal animation.");
     return;
   }
-
-  startHeroRoleTyping();
 
   const isMobile = window.innerWidth <= 900;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,7 +33,11 @@ function initHeroAnimation() {
   gsap.set(".nav_container", { y: isMobile ? -18 : -32, opacity: 0 });
   gsap.set(".home_page", { opacity: 0 });
   gsap.set(".home_container", { scale: isMobile ? 1.01 : 1.025, opacity: 0 });
-  gsap.set(".home_container .img_div", { scale: isMobile ? 0.97 : 0.93, opacity: 0 });
+  gsap.set(".home_container .img_div", {
+    scale: isMobile ? 0.97 : 0.93,
+    y: isMobile ? 12 : 18,
+    opacity: 0
+  });
   gsap.set(revealItems, { y: isMobile ? 14 : 22, opacity: 0 });
 
   gsap.set(".home_page", { opacity: 1 });
@@ -59,6 +63,7 @@ function initHeroAnimation() {
     }, "-=0.28")
     .to(".home_container .img_div", {
       scale: 1,
+      y: 0,
       opacity: 1,
       duration: 0.6,
       ease: "power2.out",
@@ -99,8 +104,6 @@ function initHeroAnimation() {
 }
 
 function startInfiniteAnimations(isMobile = false) {
-  startHeroRoleTyping();
-
   if (typeof gsap === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -117,57 +120,73 @@ function startInfiniteAnimations(isMobile = false) {
 }
 
 let heroRoleTypingStarted = false;
+let heroRoleTypingTimer = null;
 
 function startHeroRoleTyping() {
   const roleElement = document.querySelector(".hero-typing-text");
-  const isMobile = window.matchMedia("(max-width: 600px)").matches;
-  const roles = isMobile
-    ? ["Python Developer", "Full Stack Developer", "Django Developer"]
-    : ["Full Stack Developer", "Python Developer", "Django Developer"];
+  const roles = ["Python Developer", "Full Stack Developer", "Django Developer"];
 
-  if (
-    heroRoleTypingStarted ||
-    !roleElement ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  if (!roleElement || heroRoleTypingStarted) {
+    return;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    roleElement.textContent = roles[0];
     return;
   }
 
   heroRoleTypingStarted = true;
   let roleIndex = 0;
-  let typedRole = roles[roleIndex];
-  let isTyping = false;
+  let typedRole = "";
   roleElement.textContent = typedRole;
 
-  function updateRole() {
+  function schedule(nextStep, delay) {
+    if (heroRoleTypingTimer !== null) {
+      window.clearTimeout(heroRoleTypingTimer);
+    }
+
+    heroRoleTypingTimer = window.setTimeout(() => {
+      heroRoleTypingTimer = null;
+      if (heroRoleTypingStarted) nextStep();
+    }, delay);
+  }
+
+  function typeNextCharacter() {
     const role = roles[roleIndex];
+    typedRole = role.slice(0, typedRole.length + 1);
+    roleElement.textContent = typedRole;
 
-    if (isTyping) {
-      typedRole = role.slice(0, typedRole.length + 1);
-      roleElement.textContent = typedRole;
-
-      if (typedRole === role) {
-        isTyping = false;
-        window.setTimeout(updateRole, 2600);
-        return;
-      }
-
-      window.setTimeout(updateRole, 66);
+    if (typedRole === role) {
+      schedule(deleteNextCharacter, 1100);
       return;
     }
 
+    schedule(typeNextCharacter, 58);
+  }
+
+  function deleteNextCharacter() {
     typedRole = typedRole.slice(0, -1);
     roleElement.textContent = typedRole;
 
     if (typedRole.length === 0) {
       roleIndex = (roleIndex + 1) % roles.length;
-      isTyping = true;
-      window.setTimeout(updateRole, 120);
+      schedule(typeNextCharacter, 160);
       return;
     }
 
-    window.setTimeout(updateRole, 30);
+    schedule(deleteNextCharacter, 32);
   }
 
-  window.setTimeout(updateRole, 1500);
+  function stopTyping() {
+    if (heroRoleTypingTimer !== null) {
+      window.clearTimeout(heroRoleTypingTimer);
+    }
+
+    heroRoleTypingTimer = null;
+    heroRoleTypingStarted = false;
+    window.addEventListener("pageshow", startHeroRoleTyping, { once: true });
+  }
+
+  window.addEventListener("pagehide", stopTyping, { once: true });
+  schedule(typeNextCharacter, 350);
 }

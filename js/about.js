@@ -8,6 +8,13 @@
   });
 
   function initAboutAnimations() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".about_stat_box .stat_number").forEach(numEl => {
+        numEl.textContent = numEl.dataset.target;
+      });
+      return;
+    }
+
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
     // Register ScrollTrigger plugin

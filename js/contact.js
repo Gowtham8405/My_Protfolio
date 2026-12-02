@@ -9,7 +9,11 @@
 
   function initContactSection() {
     // 1. Entrance timeline reveals on viewport scroll
-    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    if (
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      typeof gsap !== "undefined" &&
+      typeof ScrollTrigger !== "undefined"
+    ) {
       gsap.registerPlugin(ScrollTrigger);
 
       const tl = gsap.timeline({

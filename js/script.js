@@ -89,6 +89,33 @@ const revealObs = new IntersectionObserver(entries => {
 
 reveals.forEach(el => revealObs.observe(el));
 
+const sectionRevealTargets = document.querySelectorAll(
+  "#about, #skills, #projects, #services, #contact"
+);
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  sectionRevealTargets.forEach(section => {
+    section.classList.add("section-reveal", "section-revealed");
+  });
+} else {
+  sectionRevealTargets.forEach(section => section.classList.add("section-reveal"));
+
+  const sectionRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("section-revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -48px 0px"
+  });
+
+  sectionRevealTargets.forEach(section => sectionRevealObserver.observe(section));
+}
+
 /* ================= FADEUP QUEUE ================= */
 const fadeItems = [...document.querySelectorAll(".fadeUp")];
 const centerLine = document.querySelector(".center_line");

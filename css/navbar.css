@@ -166,6 +166,7 @@
   color: #263752;
   cursor: pointer;
   touch-action: manipulation;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 .hamburger div {
@@ -186,6 +187,11 @@
 
 .hamburger.active div:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+.hamburger.active {
+  background: rgba(69, 104, 182, 0.1);
+  color: #1d3154;
 }
 
 body.dark .nav_container,
@@ -256,44 +262,92 @@ body.dark .hamburger {
   }
 
   .nav_container nav ul {
-    position: fixed;
-    top: 0;
-    right: auto;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
     bottom: auto;
-    left: 0;
+    left: auto;
     z-index: 99998;
     display: flex;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(18px, 3.2vh, 26px);
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
     margin: 0;
-    padding: 72px 24px 24px;
-    background: rgba(248, 249, 252, 0.98);
-    box-shadow: 0 10px 40px rgba(16, 29, 55, 0.08);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    transform: translateY(-101%);
-    transition: transform 0.48s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid #e3e8f1;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 42px rgba(22, 38, 67, 0.14);
+    overscroll-behavior: contain;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.99);
+    transform-origin: top right;
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.24s;
   }
 
   .nav_container nav ul.active {
-    right: auto;
-    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .nav_container nav ul li {
+    width: 100%;
   }
 
   .nav_container nav a {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 10px;
     color: #263752;
-    font-size: clamp(1.2rem, 3vw, 1.45rem);
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
   }
 
-  .nav_container nav ul li a {
-    opacity: 1;
-    transform: none;
+  .nav_container nav ul a::after {
+    display: none;
+  }
+
+  .nav_container nav ul a:hover,
+  .nav_container nav ul a.active {
+    background: #f1f5fb;
+    color: #294f91 !important;
+  }
+
+  .nav_container nav ul a:active {
+    transform: scale(0.99);
+  }
+
+  .nav_container nav ul a.active::before {
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 3px;
+    height: 18px;
+    border-radius: 999px;
+    background: #5277bb;
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  .nav_container nav ul a:focus-visible {
+    outline: 2px solid #7893ca;
+    outline-offset: 2px;
   }
 
   .nav-active-indicator {
@@ -310,22 +364,43 @@ body.dark .hamburger {
     display: flex !important;
     position: relative;
     z-index: 100001;
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
     background: rgba(25, 43, 75, 0.045);
   }
 
+  .hamburger:hover,
+  .hamburger.active {
+    background: #edf2fa;
+    color: #294f91;
+  }
+
   body.dark .nav_container nav ul {
-    background: rgba(17, 26, 43, 0.98);
+    border-color: rgba(192, 205, 230, 0.16);
+    background: #172235;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
   }
 
   body.dark .nav_container nav a {
     color: #e1e8f4;
   }
-}
 
-body.nav-menu-open {
-  overflow: hidden !important;
-  height: 100vh !important;
-  height: 100dvh !important;
+  body.dark .nav_container nav ul a:hover,
+  body.dark .nav_container nav ul a.active {
+    background: rgba(116, 150, 211, 0.14);
+    color: #c6d8ff !important;
+  }
+
+  body.dark .nav_container nav ul a.active::before {
+    background: #91b0f2;
+  }
+
+  body.dark .hamburger:hover,
+  body.dark .hamburger.active {
+    background: rgba(116, 150, 211, 0.14);
+    color: #c6d8ff;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -336,7 +411,15 @@ body.nav-menu-open {
     transition: none;
   }
 
+  .hamburger {
+    transition: none;
+  }
+
   .nav_container nav ul {
+    transition: none;
+  }
+
+  .nav_container nav ul.active {
     transition: none;
   }
 }
