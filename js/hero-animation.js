@@ -6,18 +6,16 @@ function initHeroAnimation() {
 
   startHeroRoleTyping();
 
-  const isMobile = window.innerWidth < 768;
+  const isMobile = window.innerWidth <= 900;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealItems = [
     ".hero-kicker",
-    ".hero-availability",
     ".hero-title-prefix",
     ".home_container .highlight",
     ".hero-profession",
     ".home_container .subline",
     ".hero-actions a",
-    ".hero-socials a",
-    ".hero-tech-stack i"
+    ".hero-socials a"
   ];
 
   if (prefersReducedMotion) {
@@ -37,7 +35,6 @@ function initHeroAnimation() {
   gsap.set(".home_container", { scale: isMobile ? 1.01 : 1.025, opacity: 0 });
   gsap.set(".home_container .img_div", { scale: isMobile ? 0.97 : 0.93, opacity: 0 });
   gsap.set(revealItems, { y: isMobile ? 14 : 22, opacity: 0 });
-  gsap.set(".hero-tech-stack i", { scale: 0.8, opacity: 0 });
 
   gsap.set(".home_page", { opacity: 1 });
   gsap.set(".home_container", { opacity: 1 });
@@ -67,13 +64,6 @@ function initHeroAnimation() {
       ease: "power2.out",
       clearProps: "transform,opacity"
     }, "-=0.3")
-    .to(".hero-availability", {
-      y: 0,
-      opacity: 1,
-      duration: 0.34,
-      ease: "power2.out",
-      clearProps: "transform,opacity"
-    }, "-=0.38")
     .to(".hero-title-prefix, .home_container .highlight", {
       y: 0,
       opacity: 1,
@@ -98,9 +88,8 @@ function initHeroAnimation() {
       ease: "power2.out",
       clearProps: "transform,opacity"
     }, "-=0.16")
-    .to(".hero-socials a, .hero-tech-stack i", {
+    .to(".hero-socials a", {
       y: 0,
-      scale: 1,
       opacity: 1,
       duration: 0.32,
       stagger: 0.035,
@@ -116,20 +105,25 @@ function startInfiniteAnimations(isMobile = false) {
     return;
   }
 
-  gsap.to(".home_container .img_div", {
-    y: isMobile ? -3 : -5,
-    duration: isMobile ? 3.8 : 3.2,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: -1
-  });
+  if (isMobile) {
+    gsap.to(".home_container .img_div", {
+      y: -3,
+      duration: 3.8,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+  }
 }
 
 let heroRoleTypingStarted = false;
 
 function startHeroRoleTyping() {
   const roleElement = document.querySelector(".hero-typing-text");
-  const roles = ["Python Full Stack Developer", "Django Developer", "Full Stack Developer"];
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  const roles = isMobile
+    ? ["Python Developer", "Full Stack Developer", "Django Developer"]
+    : ["Full Stack Developer", "Python Developer", "Django Developer"];
 
   if (
     heroRoleTypingStarted ||
@@ -143,6 +137,7 @@ function startHeroRoleTyping() {
   let roleIndex = 0;
   let typedRole = roles[roleIndex];
   let isTyping = false;
+  roleElement.textContent = typedRole;
 
   function updateRole() {
     const role = roles[roleIndex];

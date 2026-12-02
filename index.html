@@ -126,11 +126,6 @@
     </div>
 
 
-    <!-- THEME TOGGLE -->
-    <div class="theme-toggle" id="themeToggle">
-        <i class="fa-solid fa-moon"></i>
-    </div>
-
     <!-- NAVBAR -->
     <header class="nav_container" id="navbar">
         <div class="logo">
@@ -148,32 +143,44 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <div class="hamburger">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"
+            aria-pressed="false">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" type="button" aria-label="Open navigation menu" aria-controls="menu"
+            aria-expanded="false">
             <div></div>
             <div></div>
             <div></div>
-        </div>
+        </button>
     </header>
 
     <!-- HERO -->
     <section id="home" class="home_page">
         <div class="home_container scroll-reveal">
             <div class="stylish">
-                <p class="hero-kicker">Python <span aria-hidden="true">/</span> Web Development</p>
+                <p class="hero-kicker">
+                    <span class="hero-kicker-desktop">Python <span aria-hidden="true">/</span> Web Development</span>
+                    <span class="hero-kicker-mobile">PYTHON WEB DEVELOPER</span>
+                </p>
                 <h1>
                     <span class="hero-title-prefix">Hi, I'm</span>
                     <span class="highlight">GOWTHAM M</span>
                 </h1>
                 <p class="hero-profession">
-                    <span class="hero-typing-text">Python Full Stack Developer</span>
+                    <span class="hero-typing-text">Full Stack Developer</span>
                     <span class="hero-typing-cursor" aria-hidden="true"></span>
                 </p>
                 <p class="subline">
-                    Dedicated developer passionate about building fast, modern and scalable web applications.
+                    I build fast, modern, scalable web applications.
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="say_hello_btn">
-                        View My Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <span class="hero-project-label">
+                            <span class="hero-project-label-desktop">View Projects</span>
+                            <span class="hero-project-label-mobile">View My Projects</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="assets/resume/Gowtham_Python_Full_Stack_Developer_Resume.pdf"
                         class="hero-resume-btn" download>

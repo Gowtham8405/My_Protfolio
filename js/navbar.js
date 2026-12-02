@@ -231,6 +231,11 @@
 
     function toggleMenu() {
       isMenuOpen = !isMenuOpen;
+      hamburger.setAttribute("aria-expanded", String(isMenuOpen));
+      hamburger.setAttribute(
+        "aria-label",
+        isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+      );
 
       if (isMenuOpen) {
         hamburger.classList.add("active");
@@ -275,6 +280,12 @@
 
     document.addEventListener("click", (e) => {
       if (isMenuOpen && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+        toggleMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMenuOpen) {
         toggleMenu();
       }
     });

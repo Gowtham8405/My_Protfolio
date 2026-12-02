@@ -10,15 +10,21 @@ if (toggle) {
     if (document.body.classList.contains("dark")) {
       icon.classList.replace("fa-moon", "fa-sun");
       localStorage.setItem("theme", "dark");
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.setAttribute("aria-label", "Switch to light theme");
     } else {
       icon.classList.replace("fa-sun", "fa-moon");
       localStorage.setItem("theme", "light");
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.setAttribute("aria-label", "Switch to dark theme");
     }
   });
 
   if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
     icon.classList.replace("fa-moon", "fa-sun");
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.setAttribute("aria-label", "Switch to light theme");
   }
 }
 
