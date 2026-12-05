@@ -224,109 +224,133 @@
     </section>
 
     <!-- ABOUT ME -->
-    <section id="about" class="about_section">
-        <!-- Decorative Background Blur Circles -->
-        <div class="about_blur_circle about_blur_1"></div>
-        <div class="about_blur_circle about_blur_2"></div>
-
+    <section id="about" class="about_section" aria-labelledby="about-title">
         <div class="about_container">
-            <!-- Left Side: Interactive Profile Visual -->
-            <div class="about_visual_side">
-                <div class="about_img_wrapper">
-                    <!-- Soft glow behind the image container -->
-                    <div class="about_img_glow"></div>
-                    <!-- Subtly floating backdrop shapes -->
-                    <div class="about_shape about_shape_1"></div>
-                    <div class="about_shape about_shape_2"></div>
-                    <!-- Inner container to clip parallax translation -->
-                    <div class="about_img_container">
-                        <img src="assets/images/Gemini_Generated_Image_mshtw3mshtw3msht.png" alt="Gowtham M"
-                            class="about_profile_img">
-                    </div>
+            <header class="about_heading" data-about-reveal>
+                <div class="about_heading_meta">
+                    <span class="about_subtitle">About Me</span>
+                    <span class="about_heading_note">Python / Full Stack Development</span>
                 </div>
-            </div>
+                <h2 class="about_title" id="about-title">
+                    Building modern
+                    <span class="about_title_accent">digital experiences.</span>
+                </h2>
+                <span class="about_heading_rule" aria-hidden="true"></span>
+            </header>
 
-            <!-- Right Side: Content & Details -->
-            <div class="about_content_side">
-                <span class="about_subtitle">About Me</span>
-                <h2 class="about_title">Building Modern Digital Experiences</h2>
-
+            <div class="about_story">
+                <div class="about_story_intro" data-about-reveal>
+                    <span class="about_section_index">01 / The approach</span>
+                    <h3>Thoughtful engineering. Considered from the first line.</h3>
+                </div>
                 <div class="about_paragraphs">
-                    <p>
+                    <p data-about-reveal>
                         I am a dedicated Python Full Stack Developer with a passion for architecting and building fast,
                         modern, and highly scalable web applications. My development philosophy is rooted in clean code,
                         visual refinement, and performance-centric user experiences.
                     </p>
-                    <p>
+                    <p data-about-reveal>
                         Specializing in Python (Django/Flask) for scalable backends, React for interactive and dynamic
                         frontends, and robust database systems (MySQL/PostgreSQL), I engineer digital products that
                         bridge the gap between complex logic and premium user interfaces.
                     </p>
-                    <p>
+                    <p data-about-reveal>
                         Whether designing sleek glassmorphic transitions, optimizing database architectures, or training
                         next-generation developers, I approach each challenge with a strict attention to detail,
                         aligning with state-of-the-art software standards.
                     </p>
                 </div>
+            </div>
 
-                <!-- Personal Information Grid Cards -->
-                <div class="about_info_grid">
-                    <div class="about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-user"></i></div>
-                        <div class="card_label">Name</div>
-                        <div class="card_value">Gowtham M</div>
+            <div class="about_focus" aria-labelledby="about-focus-title">
+                <div class="about_section_heading" data-about-reveal>
+                    <div>
+                        <span class="about_section_index">02 / Focus areas</span>
+                        <h3 id="about-focus-title">Development, end to end.</h3>
                     </div>
-                    <div class="about_info_grid_card about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-location-dot"></i></div>
-                        <div class="card_label">Location</div>
-                        <div class="card_value">Tamil Nadu, India</div>
-                    </div>
-                    <div class="about_info_grid_card about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-code"></i></div>
-                        <div class="card_label">Specialization</div>
-                        <div class="card_value">Django & React</div>
-                    </div>
-                    <div class="about_info_grid_card about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-briefcase"></i></div>
-                        <div class="card_label">Experience</div>
-                        <div class="card_value">Python Stack Intern</div>
-                    </div>
-                    <div class="about_info_grid_card about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-calendar-check"></i></div>
-                        <div class="card_label">Availability</div>
-                        <div class="card_value">Open to Roles</div>
-                    </div>
-                    <div class="about_info_grid_card about_info_card">
-                        <div class="card_icon"><i class="fa-solid fa-envelope"></i></div>
-                        <div class="card_label">Email</div>
-                        <div class="card_value">gowtham84005@gmail.com</div>
-                    </div>
+                    <span class="about_section_aside">From foundations to interface</span>
                 </div>
+                <div class="about_focus_grid">
+                    <article class="about_focus_item" data-about-reveal>
+                        <span class="about_focus_index">01</span>
+                        <i class="fa-solid fa-server about_focus_icon" aria-hidden="true"></i>
+                        <h4>Backend development</h4>
+                        <p>Python <span>/</span> Django <span>/</span> Flask</p>
+                    </article>
+                    <article class="about_focus_item" data-about-reveal>
+                        <span class="about_focus_index">02</span>
+                        <i class="fa-solid fa-code about_focus_icon" aria-hidden="true"></i>
+                        <h4>Frontend development</h4>
+                        <p>React</p>
+                    </article>
+                    <article class="about_focus_item" data-about-reveal>
+                        <span class="about_focus_index">03</span>
+                        <i class="fa-solid fa-database about_focus_icon" aria-hidden="true"></i>
+                        <h4>Database development</h4>
+                        <p>MySQL <span>/</span> PostgreSQL</p>
+                    </article>
+                    <article class="about_focus_item" data-about-reveal>
+                        <span class="about_focus_index">04</span>
+                        <i class="fa-solid fa-layer-group about_focus_icon" aria-hidden="true"></i>
+                        <h4>Product experience</h4>
+                        <p>Modern UI <span>/</span> Scalable web applications</p>
+                    </article>
+                </div>
+            </div>
 
-                <!-- Statistics Counters Row -->
+            <div class="about_profile_details" aria-labelledby="about-details-title">
+                <div class="about_details_heading" data-about-reveal>
+                    <span class="about_section_index">03 / Details</span>
+                    <h3 id="about-details-title">At a glance</h3>
+                </div>
+                <dl class="about_info_grid">
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Name</dt>
+                        <dd>Gowtham M</dd>
+                    </div>
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Location</dt>
+                        <dd>Tamil Nadu, India</dd>
+                    </div>
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Specialization</dt>
+                        <dd>Django &amp; React</dd>
+                    </div>
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Experience</dt>
+                        <dd>Python Stack Intern</dd>
+                    </div>
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Availability</dt>
+                        <dd>Open to Roles</dd>
+                    </div>
+                    <div class="about_info_item" data-about-reveal>
+                        <dt>Email</dt>
+                        <dd>gowtham84005@gmail.com</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="about_stats_panel" aria-label="Portfolio statistics">
+                <div class="about_stats_intro">
+                    <span class="about_stats_kicker">A few numbers</span>
+                    <p>Work, learning, and time in practice.</p>
+                </div>
                 <div class="about_stats_row">
-                    <div class="about_stat_box">
-                        <div>
-                            <span class="stat_number" data-target="50">0</span><span class="stat_plus">+</span>
-                        </div>
+                    <div class="about_stat_box" data-about-reveal>
+                        <div class="about_stat_value"><span class="stat_number" data-target="50">0</span><span class="stat_plus">+</span></div>
                         <p class="stat_label">Projects Completed</p>
                     </div>
-                    <div class="about_stat_box">
-                        <div>
-                            <span class="stat_number" data-target="150">0</span><span class="stat_plus">+</span>
-                        </div>
+                    <div class="about_stat_box" data-about-reveal>
+                        <div class="about_stat_value"><span class="stat_number" data-target="150">0</span><span class="stat_plus">+</span></div>
                         <p class="stat_label">Students Trained</p>
                     </div>
-                    <div class="about_stat_box">
-                        <div>
-                            <span class="stat_number" data-target="12">0</span><span class="stat_plus">+</span>
-                        </div>
+                    <div class="about_stat_box" data-about-reveal>
+                        <div class="about_stat_value"><span class="stat_number" data-target="12">0</span><span class="stat_plus">+</span></div>
                         <p class="stat_label">Technologies</p>
                     </div>
-                    <div class="about_stat_box">
-                        <div>
-                            <span class="stat_number" data-target="8">0</span><span class="stat_plus">+</span>
-                        </div>
+                    <div class="about_stat_box" data-about-reveal>
+                        <div class="about_stat_value"><span class="stat_number" data-target="8">0</span><span class="stat_plus">+</span></div>
                         <p class="stat_label">Months of Experience</p>
                     </div>
                 </div>

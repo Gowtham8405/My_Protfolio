@@ -502,14 +502,14 @@ body.dark .hero-socials a:hover {
 
 @media (min-width: 601px) and (max-width: 900px) {
   .home_page {
-    --hero-navbar-height: 64px;
+    --navbar-height: 64px;
     display: grid;
-    margin-top: var(--hero-navbar-height);
-    min-height: calc(100vh - var(--hero-navbar-height));
-    min-height: calc(100svh - var(--hero-navbar-height));
+    margin-top: var(--navbar-height);
+    min-height: calc(100vh - var(--navbar-height));
+    min-height: calc(100svh - var(--navbar-height));
     align-items: stretch;
     overflow: visible;
-    padding: clamp(18px, 3vw, 28px) clamp(20px, 4vw, 38px) 16px;
+    padding: 0 clamp(20px, 4vw, 38px);
   }
 
   .home_page::before {
@@ -577,7 +577,7 @@ body.dark .hero-socials a:hover {
     width: min(100%, 420px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin: 0;
+    margin: 0 0 14px;
   }
 
   .home_container .say_hello_btn,
@@ -594,7 +594,7 @@ body.dark .hero-socials a:hover {
     position: relative;
     inset: auto;
     grid-area: portrait;
-    align-self: end;
+    align-self: center;
     justify-self: center;
     width: min(100%, 480px);
     height: auto;

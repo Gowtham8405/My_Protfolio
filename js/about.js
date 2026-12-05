@@ -1,142 +1,68 @@
-/* ==========================================================================
-   PREMIUM ABOUT ME ANIMATION CONTROLLER (GSAP + SCROLLTRIGGER)
-   ========================================================================== */
-
 (function () {
-  document.addEventListener("DOMContentLoaded", () => {
-    initAboutAnimations();
-  });
+  document.addEventListener("DOMContentLoaded", initAboutSection);
 
-  function initAboutAnimations() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll(".about_stat_box .stat_number").forEach(numEl => {
-        numEl.textContent = numEl.dataset.target;
+  function initAboutSection() {
+    const section = document.querySelector("#about");
+    if (!section) return;
+
+    const statNumbers = [...section.querySelectorAll(".stat_number[data-target]")];
+    const revealTargets = [...section.querySelectorAll("[data-about-reveal]")];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const setFinalValues = () => {
+      statNumbers.forEach(number => {
+        number.textContent = number.dataset.target;
       });
+    };
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      setFinalValues();
       return;
     }
 
-    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-
-    // Register ScrollTrigger plugin
-    gsap.registerPlugin(ScrollTrigger);
-
-
-    // 2. Section entrance reveal sequence timeline
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#about",
-        start: "top 75%", // Starts animation when the section top is at 75% of viewport height
-        once: true // Runs entrance sequence exactly once on first scroll reveal
-      }
+    section.classList.add("about-motion-ready");
+    revealTargets.forEach((target, index) => {
+      const delay = Math.min(index * 55, 330);
+      target.style.setProperty("--about-reveal-delay", `${delay}ms`);
     });
 
-    // Sequential fade & slide: wrapper image -> subtitle -> title -> paragraphs -> info grid -> statistics
-    tl.fromTo(".about_img_wrapper",
-      {
-        opacity: 0,
-        scale: 0.92,
-        y: 40
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 1.0,
-        ease: "power3.out"
-      }
-    )
-    .fromTo(".about_subtitle",
-      {
-        opacity: 0,
-        y: 20
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power2.out"
-      },
-      "-=0.75" // Overlaps animations to maintain sequence speed (under 1.2s total wait)
-    )
-    .fromTo(".about_title",
-      {
-        opacity: 0,
-        y: 30
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out"
-      },
-      "-=0.55"
-    )
-    .fromTo(".about_paragraphs p",
-      {
-        opacity: 0,
-        y: 20
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power2.out",
-        stagger: 0.14 // Staggers paragraphs sequentially
-      },
-      "-=0.45"
-    )
-    .fromTo(".about_info_card",
-      {
-        opacity: 0,
-        y: 25
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.08, // Staggers card reveal offsets
-        ease: "power2.out"
-      },
-      "-=0.45"
-    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-    // 3. Sequential Stat Box Reveal & Countup Animations
-    const statBoxes = document.querySelectorAll(".about_stat_box");
-    
-    statBoxes.forEach((box, i) => {
-      const numEl = box.querySelector(".stat_number");
-      if (!numEl) return;
+    revealTargets.forEach(target => revealObserver.observe(target));
 
-      const targetVal = parseInt(numEl.getAttribute("data-target"), 10);
-      const counterObj = { value: 0 };
+    const statsRow = section.querySelector(".about_stats_row");
+    if (!statsRow || !statNumbers.length) return;
 
-      // Fade up the box container
-      tl.fromTo(box,
-        {
-          opacity: 0,
-          y: 20
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "power2.out"
-        },
-        i === 0 ? "-=0.3" : "-=0.4"
-      );
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      animateCounters(statNumbers);
+    }, { threshold: 0.3 });
 
-      // Perform numeric count animation alongside the box reveal
-      tl.to(counterObj,
-        {
-          value: targetVal,
-          duration: 1.2,
-          ease: "power2.out",
-          onUpdate: () => {
-            numEl.textContent = Math.floor(counterObj.value);
-          }
-        },
-        "-=0.55"
-      );
-    });
+    statsObserver.observe(statsRow);
+  }
+
+  function animateCounters(numbers) {
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      numbers.forEach(number => {
+        const target = Number(number.dataset.target);
+        number.textContent = String(Math.round(target * easedProgress));
+      });
+
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
   }
 })();
