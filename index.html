@@ -367,11 +367,11 @@
         <div class="skills_container">
             <!-- Section Header -->
             <div class="skills_header">
-                <span class="skills_subtitle">My Skills</span>
-                <h2 class="skills_main_title">Technologies I Use to Build Modern Web Applications</h2>
+                <span class="skills_subtitle">MY SKILLS</span>
+                <h2 class="skills_main_title">Technologies &amp; Tools I Use to Build Full Stack Applications</h2>
                 <p class="skills_desc">
-                    I specialize in building responsive, scalable, and high-performance web applications using modern
-                    frontend and backend technologies.
+                    I work with modern frontend technologies, Python-based backend development, and relational databases
+                    to build responsive web applications, REST APIs, and practical software solutions.
                 </p>
             </div>
 
@@ -419,6 +419,14 @@
                         <span class="tech_name">React</span>
                         <span class="tech_level level_intermediate">Intermediate</span>
                     </div>
+                    <!-- TypeScript -->
+                    <div class="tech_card">
+                        <div class="tech_icon_container">
+                            <i class="devicon-typescript-plain colored"></i>
+                        </div>
+                        <span class="tech_name">TypeScript</span>
+                        <span class="tech_level level_beginner">Beginner</span>
+                    </div>
                 </div>
             </div>
 
@@ -442,12 +450,20 @@
                         <span class="tech_name">Django</span>
                         <span class="tech_level level_advanced">Advanced</span>
                     </div>
-                    <!-- REST API -->
+                    <!-- Django REST Framework -->
+                    <div class="tech_card">
+                        <div class="tech_icon_container">
+                            <i class="devicon-djangorest-plain colored"></i>
+                        </div>
+                        <span class="tech_name">Django REST Framework</span>
+                        <span class="tech_level level_intermediate">Intermediate</span>
+                    </div>
+                    <!-- REST APIs -->
                     <div class="tech_card">
                         <div class="tech_icon_container">
                             <i class="fa-solid fa-gears" style="color: #2563eb;"></i>
                         </div>
-                        <span class="tech_name">REST API</span>
+                        <span class="tech_name">REST APIs</span>
                         <span class="tech_level level_intermediate">Intermediate</span>
                     </div>
                 </div>
@@ -473,12 +489,20 @@
                         <span class="tech_name">SQLite</span>
                         <span class="tech_level level_beginner">Beginner</span>
                     </div>
+                    <!-- PostgreSQL -->
+                    <div class="tech_card">
+                        <div class="tech_icon_container">
+                            <i class="devicon-postgresql-plain colored"></i>
+                        </div>
+                        <span class="tech_name">PostgreSQL</span>
+                        <span class="tech_level level_beginner">Beginner</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Tools Category -->
+            <!-- Tools & Platforms Category -->
             <div class="skills_category_block">
-                <h3 class="category_title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</h3>
+                <h3 class="category_title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Platforms</h3>
                 <div class="skills_grid">
                     <!-- Git -->
                     <div class="tech_card">
@@ -512,14 +536,6 @@
                         <span class="tech_name">Postman</span>
                         <span class="tech_level level_intermediate">Intermediate</span>
                     </div>
-                    <!-- Figma -->
-                    <div class="tech_card">
-                        <div class="tech_icon_container">
-                            <i class="devicon-figma-plain colored"></i>
-                        </div>
-                        <span class="tech_name">Figma</span>
-                        <span class="tech_level level_beginner">Beginner</span>
-                    </div>
                 </div>
             </div>
         </div>
@@ -527,184 +543,347 @@
 
     <!-- PROJECTS -->
     <section id="projects" class="projects_section">
-        <!-- Decorative Background Blur Circles -->
-        <div class="projects_blur_circle projects_blur_1"></div>
-        <div class="projects_blur_circle projects_blur_2"></div>
-
         <div class="projects_container">
             <!-- Section Header -->
             <div class="projects_header">
                 <span class="projects_subtitle">Featured Projects</span>
                 <h2 class="projects_main_title">Selected Projects That Showcase My Skills</h2>
                 <p class="projects_desc">
-                    A collection of web applications and software solutions demonstrating my expertise in Python Full
-                    Stack Development.
+                    A curated collection of full-stack web applications and applied machine learning systems built with
+                    Python, Django, and modern frontend technologies.
                 </p>
             </div>
 
-            <!-- Filter Bar -->
-            <div class="projects_filter_bar">
+            <!-- Segmented Filter Navigation -->
+            <div class="projects_filter_bar" role="group" aria-label="Filter projects by technology">
                 <button class="filter_chip active" data-filter="all">All</button>
                 <button class="filter_chip" data-filter="python">Python</button>
                 <button class="filter_chip" data-filter="django">Django</button>
+                <button class="filter_chip" data-filter="ai-ml">AI / ML</button>
                 <button class="filter_chip" data-filter="react">React</button>
                 <button class="filter_chip" data-filter="javascript">JavaScript</button>
             </div>
 
-            <!-- Projects Grid -->
-            <div class="projects_grid">
-                <!-- Project 1: Tuition Management System -->
-                <div class="project_card filter-python filter-django" data-categories="python django">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/learning.jpg" alt="Tuition Management System" loading="lazy">
-                        <span class="project_status completed">Completed</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">Python</span>
-                            <span class="tech_badge">Django</span>
-                            <span class="tech_badge">MySQL</span>
-                        </div>
-                        <h3 class="project_card_title">Tuition Management System</h3>
-                        <p class="project_card_desc">
-                            A web application designed to manage student enrollments, fee records, class schedules, and
-                            tutor performance trackers.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
+            <!-- Tier 1: Featured Editorial Showcases -->
+            <div class="projects_group" data-group="featured">
+                <div class="projects_group_header">
+                    <h3 class="projects_group_title">Featured Case Studies</h3>
+                    <span class="projects_group_note">Open-source &amp; evaluated models</span>
                 </div>
 
-                <!-- Project 2: Student Management System -->
-                <div class="project_card filter-python filter-django" data-categories="python django">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/learning.jpg" alt="Student Management System" loading="lazy">
-                        <span class="project_status completed">Completed</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">Python</span>
-                            <span class="tech_badge">Django</span>
+                <div class="projects_featured_list">
+                    <!-- Featured Project 1: AI-Based Plant Disease Detection -->
+                    <article class="project_card project_card--featured filter-python filter-django filter-ai-ml filter-javascript" data-categories="python django ai-ml javascript">
+                        <div class="featured_media_frame">
+                            <div class="media_window_bar" aria-hidden="true">
+                                <span class="window_dots"><span></span><span></span><span></span></span>
+                                <span class="window_title">PlantGuard AI</span>
+                            </div>
+                            <div class="project_img_wrap">
+                                <img src="assets/images/plant-disease-hero.png" alt="AI-Based Plant Disease Detection web application screenshot" loading="lazy">
+                            </div>
                         </div>
-                        <h3 class="project_card_title">Student Management System</h3>
-                        <p class="project_card_desc">
-                            A central platform to manage student academic logs, attendance records, profiles, and
-                            institutional updates.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Computer Vision &middot; Django</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">AI-Based Plant Disease Detection</h3>
+                            <p class="project_card_desc">
+                                An AI-powered web application that identifies plant diseases from uploaded leaf images using a
+                                trained deep learning model.
+                            </p>
+                            <div class="project_metrics" aria-label="Verified model metrics">
+                                <div class="metric_item">
+                                    <span class="metric_value">95.33%</span>
+                                    <span class="metric_label">Test Accuracy</span>
+                                </div>
+                                <div class="metric_item">
+                                    <span class="metric_value">38</span>
+                                    <span class="metric_label">Disease Classes</span>
+                                </div>
+                                <div class="metric_item">
+                                    <span class="metric_value">3,145</span>
+                                    <span class="metric_label">Test Images</span>
+                                </div>
+                            </div>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">Django</span>
+                                <span class="tech_badge">TensorFlow</span>
+                                <span class="tech_badge">MobileNetV2</span>
+                                <span class="tech_badge">HTML</span>
+                                <span class="tech_badge">CSS</span>
+                                <span class="tech_badge">JavaScript</span>
+                            </div>
+                            <div class="project_actions">
+                                <a href="https://github.com/Gowtham8405/ai-plant-disease-detection" class="project_btn btn_github_primary" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square btn_external_icon" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Featured Project 2: Intrusion Detection System -->
+                    <article class="project_card project_card--featured filter-python filter-django filter-ai-ml" data-categories="python django ai-ml">
+                        <div class="featured_media_frame">
+                            <div class="media_window_bar" aria-hidden="true">
+                                <span class="window_dots"><span></span><span></span><span></span></span>
+                                <span class="window_title">IDS Classification Engine</span>
+                            </div>
+                            <div class="project_img_wrap">
+                                <img src="assets/images/ids-result.png" alt="Intrusion Detection System web application screenshot" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Machine Learning &middot; Network Security</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">Intrusion Detection System</h3>
+                            <p class="project_card_desc">
+                                A machine learning-based web application that analyzes network traffic data and predicts
+                                potential intrusion activities using a trained Random Forest model.
+                            </p>
+                            <div class="project_metrics" aria-label="Verified model metrics">
+                                <div class="metric_item">
+                                    <span class="metric_value">85.94%</span>
+                                    <span class="metric_label">Test Accuracy</span>
+                                </div>
+                                <div class="metric_item">
+                                    <span class="metric_value">100</span>
+                                    <span class="metric_label">RF Estimators</span>
+                                </div>
+                            </div>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">Django</span>
+                                <span class="tech_badge">Machine Learning</span>
+                                <span class="tech_badge">Random Forest</span>
+                                <span class="tech_badge">UNSW-NB15 Dataset</span>
+                            </div>
+                            <div class="project_actions">
+                                <a href="https://github.com/Gowtham8405/intrusion-detection-system" class="project_btn btn_github_primary" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square btn_external_icon" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Tier 2: Additional Projects -->
+            <div class="projects_group" data-group="more">
+                <div class="projects_group_header">
+                    <h3 class="projects_group_title">More Web &amp; Full Stack Projects</h3>
+                    <span class="projects_group_note">Applications &amp; management platforms</span>
                 </div>
 
-                <!-- Project 3: Personal Portfolio Website -->
-                <div class="project_card filter-javascript" data-categories="javascript">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/portfolio_img_2.png" alt="Personal Portfolio Website" loading="lazy">
-                        <span class="project_status live">Live</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">HTML</span>
-                            <span class="tech_badge">CSS</span>
-                            <span class="tech_badge">JavaScript</span>
-                            <span class="tech_badge">GSAP</span>
+                <div class="projects_archive_grid">
+                    <!-- Project 3: Personal Portfolio Website -->
+                    <article class="project_card filter-javascript" data-categories="javascript">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_portfolio" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Portfolio UI</em></div>
+                                <div class="wf_canvas">
+                                    <div class="wf_hero_line"></div>
+                                    <div class="wf_hero_sub"></div>
+                                    <div class="wf_cols"><span></span><span></span></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
                         </div>
-                        <h3 class="project_card_title">Personal Portfolio Website</h3>
-                        <p class="project_card_desc">
-                            A premium responsive developer portfolio showcasing motion designs, micro-animations, and
-                            light/dark theme shifts.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Frontend &amp; Motion</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">Personal Portfolio Website</h3>
+                            <p class="project_card_desc">
+                                A responsive developer portfolio showcasing motion designs, micro-animations, interactive
+                                filtering, and light/dark theme transitions.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">HTML</span>
+                                <span class="tech_badge">CSS</span>
+                                <span class="tech_badge">JavaScript</span>
+                                <span class="tech_badge">GSAP</span>
+                            </div>
+                            <div class="project_actions">
+                                <a href="https://github.com/Gowtham8405/My_Protfolio" class="project_btn btn_github_subtle" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square btn_external_icon" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 4: AI Internship Management Portal -->
-                <div class="project_card filter-python filter-django" data-categories="python django">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/e_learning.jpg" alt="AI Internship Management Portal" loading="lazy">
-                        <span class="project_status completed">Completed</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">Python</span>
-                            <span class="tech_badge">Django</span>
+                    <!-- Project 4: Tuition Management System -->
+                    <article class="project_card filter-python filter-django" data-categories="python django">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_table" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Fee &amp; Batch Grid</em></div>
+                                <div class="wf_canvas">
+                                    <div class="wf_row"></div>
+                                    <div class="wf_row"></div>
+                                    <div class="wf_row short"></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
                         </div>
-                        <h3 class="project_card_title">AI Internship Management Portal</h3>
-                        <p class="project_card_desc">
-                            A platform for tracking interns' daily reports, system logging, internship schedules, and
-                            coordinator updates.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Full Stack Web App</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">Tuition Management System</h3>
+                            <p class="project_card_desc">
+                                A web application designed to manage student enrollments, fee records, class schedules, and
+                                tutor performance trackers.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">Django</span>
+                                <span class="tech_badge">MySQL</span>
+                            </div>
+                            <div class="project_actions">
+                                <span class="repo_status_note" aria-label="GitHub repository unavailable">Source repository unavailable</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 5: E-Commerce Website -->
-                <div class="project_card filter-react filter-django" data-categories="react django">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/e-commmer.jpg" alt="E-Commerce Website" loading="lazy">
-                        <span class="project_status live">Live</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">React</span>
-                            <span class="tech_badge">Django</span>
-                            <span class="tech_badge">MySQL</span>
+                    <!-- Project 5: Student Management System -->
+                    <article class="project_card filter-python filter-django" data-categories="python django">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_dashboard" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Academic Records</em></div>
+                                <div class="wf_canvas">
+                                    <div class="wf_cols three"><span></span><span></span><span></span></div>
+                                    <div class="wf_row"></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
                         </div>
-                        <h3 class="project_card_title">E-Commerce Website</h3>
-                        <p class="project_card_desc">
-                            A modern e-commerce application with product catalogs, shopping carts, checkout logic, and
-                            user authentication.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Academic Portal</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">Student Management System</h3>
+                            <p class="project_card_desc">
+                                A central platform to manage student academic logs, attendance records, profiles, and
+                                institutional updates.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">Django</span>
+                            </div>
+                            <div class="project_actions">
+                                <span class="repo_status_note" aria-label="GitHub repository unavailable">Source repository unavailable</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 6: Library Management System -->
-                <div class="project_card filter-python" data-categories="python">
-                    <div class="project_img_wrap">
-                        <img src="assets/images/python.jpg" alt="Library Management System" loading="lazy">
-                        <span class="project_status completed">Completed</span>
-                    </div>
-                    <div class="project_info">
-                        <div class="project_tech_badges">
-                            <span class="tech_badge">Python</span>
-                            <span class="tech_badge">MySQL</span>
+                    <!-- Project 6: AI Internship Management Portal -->
+                    <article class="project_card filter-python filter-django" data-categories="python django">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_sidebar" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Intern Workflow</em></div>
+                                <div class="wf_canvas wf_split">
+                                    <div class="wf_side"></div>
+                                    <div class="wf_main"><span></span><span></span></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
                         </div>
-                        <h3 class="project_card_title">Library Management System</h3>
-                        <p class="project_card_desc">
-                            A lightweight web interface for tracking book inventory, lending history, fine management,
-                            and member records.
-                        </p>
-                        <div class="project_actions">
-                            <a href="#" class="project_btn btn_demo" target="_blank"><i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="#" class="project_btn btn_github" target="_blank"><i
-                                    class="fa-brands fa-github"></i> GitHub</a>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Management System</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">AI Internship Management Portal</h3>
+                            <p class="project_card_desc">
+                                A platform for tracking interns' daily reports, system logging, internship schedules, and
+                                coordinator updates.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">Django</span>
+                            </div>
+                            <div class="project_actions">
+                                <span class="repo_status_note" aria-label="GitHub repository unavailable">Source repository unavailable</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Project 7: E-Commerce Website -->
+                    <article class="project_card filter-react filter-django" data-categories="react django">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_commerce" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Storefront Catalog</em></div>
+                                <div class="wf_canvas">
+                                    <div class="wf_cards_grid"><span></span><span></span><span></span></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
+                        </div>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Full Stack Commerce</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">E-Commerce Website</h3>
+                            <p class="project_card_desc">
+                                A modern e-commerce application with product catalogs, shopping carts, checkout logic, and
+                                user authentication.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">React</span>
+                                <span class="tech_badge">Django</span>
+                                <span class="tech_badge">MySQL</span>
+                            </div>
+                            <div class="project_actions">
+                                <span class="repo_status_note" aria-label="GitHub repository unavailable">Source repository unavailable</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 8: Library Management System -->
+                    <article class="project_card filter-python" data-categories="python">
+                        <div class="project_img_wrap is-placeholder">
+                            <div class="wireframe_preview wireframe_catalog" aria-hidden="true">
+                                <div class="wf_topbar"><span></span><span></span><span></span><em>Book Inventory</em></div>
+                                <div class="wf_canvas">
+                                    <div class="wf_row"></div>
+                                    <div class="wf_cols"><span></span><span></span></div>
+                                </div>
+                                <span class="wf_note">Preview unavailable</span>
+                            </div>
+                        </div>
+                        <div class="project_info">
+                            <div class="project_meta_row">
+                                <span class="project_kicker">Database &amp; Inventory</span>
+                                <span class="project_status completed">Completed</span>
+                            </div>
+                            <h3 class="project_card_title">Library Management System</h3>
+                            <p class="project_card_desc">
+                                A lightweight web interface for tracking book inventory, lending history, fine management,
+                                and member records.
+                            </p>
+                            <div class="project_tech_badges">
+                                <span class="tech_badge">Python</span>
+                                <span class="tech_badge">MySQL</span>
+                            </div>
+                            <div class="project_actions">
+                                <span class="repo_status_note" aria-label="GitHub repository unavailable">Source repository unavailable</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
