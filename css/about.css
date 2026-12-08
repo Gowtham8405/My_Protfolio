@@ -286,6 +286,55 @@ body.dark #about.about_section {
   overflow-wrap: anywhere;
 }
 
+.about_experience {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.about_experience_role {
+  color: var(--about-ink);
+  font-weight: 680;
+}
+
+.about_experience_company {
+  color: var(--about-muted);
+  font-size: 0.78rem;
+  font-weight: 520;
+  line-height: 1.45;
+}
+
+.about_experience_status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--about-rule);
+  border-radius: 999px;
+  color: var(--about-blue);
+  background: rgba(40, 103, 204, 0.06);
+  font-size: 0.64rem;
+  font-weight: 720;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.about_availability {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.about_email {
+  color: inherit;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.about_email:hover,
+.about_email:focus-visible {
+  color: var(--about-blue);
+}
+
 .about_stats_panel {
   position: relative;
   display: grid;
