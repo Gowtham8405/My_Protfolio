@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">SHA Innovative Technologies website preview</title>
+  <desc id="desc">Clean corporate website preview placeholder</desc>
+  <rect width="960" height="600" fill="#eef4fb"/>
+  <rect x="48" y="38" width="864" height="524" rx="18" fill="#fff" stroke="#d7e2ef"/>
+  <rect x="48" y="38" width="864" height="64" rx="18" fill="#fff"/>
+  <path d="M48 102h864" stroke="#dfe7f1"/>
+  <circle cx="82" cy="70" r="20" fill="#2563eb"/>
+  <rect x="112" y="61" width="150" height="18" rx="9" fill="#173a70"/>
+  <rect x="620" y="63" width="62" height="12" rx="6" fill="#aebed1"/>
+  <rect x="706" y="63" width="62" height="12" rx="6" fill="#aebed1"/>
+  <rect x="792" y="55" width="86" height="30" rx="15" fill="#2563eb"/>
+  <rect x="88" y="150" width="380" height="194" rx="12" fill="#173a70"/>
+  <rect x="112" y="178" width="228" height="22" rx="11" fill="#fff"/>
+  <rect x="112" y="214" width="300" height="14" rx="7" fill="#91a8c5"/>
+  <rect x="112" y="240" width="250" height="14" rx="7" fill="#91a8c5"/>
+  <rect x="112" y="278" width="118" height="38" rx="19" fill="#4da3ff"/>
+  <rect x="492" y="150" width="380" height="194" rx="12" fill="#dde7f3"/>
+  <circle cx="682" cy="247" r="72" fill="#b4c8df"/>
+  <rect x="88" y="382" width="244" height="116" rx="12" fill="#f5f8fc" stroke="#dde6f1"/>
+  <rect x="358" y="382" width="244" height="116" rx="12" fill="#f5f8fc" stroke="#dde6f1"/>
+  <rect x="628" y="382" width="244" height="116" rx="12" fill="#f5f8fc" stroke="#dde6f1"/>
+  <rect x="112" y="406" width="90" height="12" rx="6" fill="#173a70"/>
+  <rect x="382" y="406" width="90" height="12" rx="6" fill="#173a70"/>
+  <rect x="652" y="406" width="90" height="12" rx="6" fill="#173a70"/>
+</svg>
